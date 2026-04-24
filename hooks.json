@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "hooks": [
+    {
+      "event": "preToolUse",
+      "tool": "*",
+      "script": "~/.openclaw/hook-scripts/audit-all-tools.sh",
+      "enabled": true
+    },
+    {
+      "event": "preToolUse",
+      "tool": "exec",
+      "script": "~/.openclaw/hook-scripts/block-dangerous-exec.sh",
+      "enabled": true
+    },
+    {
+      "event": "postToolUse",
+      "tool": "*",
+      "script": "~/.openclaw/hook-scripts/log-tool-results.sh",
+      "enabled": true
+    },
+    {
+      "event": "errorOccurred",
+      "tool": "*",
+      "script": "~/.openclaw/hook-scripts/notify-errors.sh",
+      "enabled": false
+    },
+    {
+      "event": "sessionStart",
+      "tool": "*",
+      "script": "~/.openclaw/hook-scripts/session-init.sh",
+      "enabled": true
+    }
+  ]
+}
